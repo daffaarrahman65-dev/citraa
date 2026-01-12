@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Surat Tahun Baru</title>
+
+  <style>
+    /* =========================
+       FIXED palette (only your colors + transparency)
+       ========================= */
+    :root{
+      --primary: #D7C8FF;      /* Primary */
+      --ink: #f670ac;          /* Primary (background / text utama) */
+      --accent: #B9A6FF;
+      --card-bg: #FFD1E6 ;       /* Accent */
+      --bg: #A7D8FF;           /* Secondary (background ringan) */
+      --support: #B9A6FF;      /* Secondary (support / hover / subtle UI) */
+
+      /* Derived (still only using your palette via transparency) */
+      --line: #A7D8FF;
+      --muted: #B9A6FF;
+
+      --shadow: 0 18px 55px #31323c;
+      --shadow-soft: 0 10px 30px #bfc0d1;
+
+      --radius: 22px;
+      --radius-sm: 16px;
+
+      --max: 980px;
+      --pad: clamp(16px, 4vw, 28px);
+
+      --h1: clamp(34px, 4.2vw, 56px);
+      --h2: clamp(20px, 2.4vw, 28px);
+      --body: clamp(16px, 1.2vw, 18px);
+      --lh: 1.78;
+    } 
+
+body{
+  margin: 0;
+  position: relative;            /* ✅ INI KUNCINYA */
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  color: var(--ink);
+  letter-spacing: 0.2px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: visible;
+
+  background:
+    radial-gradient(1200px 700px at 20% 10%, var(--accent), transparent 60%),
+    radial-gradient(900px 600px at 80% 25%, var(--primary), transparent 55%),
+    radial-gradient(1100px 650px at 15% 55%, var(--accent), transparent 62%),
+    radial-gradient(900px 600px at 85% 60%, var(--accent), transparent 62%),
+    radial-gradient(1000px 650px at 25% 92%, var(--accent), transparent 65%),
+    radial-gradient(900px 600px at 80% 95%, var(--primary), transparent 65%),
+    var(--bg);
+
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+
+    /* subtle grain */
+   body::before{
+  content:"";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  /* biar jelas terlihat */
+  opacity: 1;
+  mix-blend-mode: normal;
+  z-index: 0;
+
+  /* pola simbol berulang */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Crect width='260' height='260' fill='none'/%3E%3Ctext x='26' y='52' font-size='18' fill='%23ffffff' fill-opacity='0.35'%3E%E2%9C%A6%3C/text%3E%3Ctext x='190' y='70' font-size='14' fill='%23ffffff' fill-opacity='0.22'%3E%E2%9C%A7%3C/text%3E%3Ctext x='120' y='130' font-size='16' fill='%23ffffff' fill-opacity='0.22'%3E%E2%99%A1%3C/text%3E%3Ctext x='40' y='200' font-size='14' fill='%23ffffff' fill-opacity='0.18'%3E%E2%9C%A7%3C/text%3E%3Ctext x='210' y='210' font-size='18' fill='%23ffffff' fill-opacity='0.28'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 260px 260px;
+}
+
+
+    a{ color: inherit; }
+    .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+
+    /* Topbar */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, var(--card-bg), var(--accent) transparency(50%));
+      border-bottom: 1px solid var(--line) trancparency(50%);
+      box-shadow: 0 2px 12px var(--ink);
+    }
+    .topbar-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding: 10px var(--pad);
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight: 650;
+      color: var(--ink);
+      user-select:none;
+    }
+    .dot{
+      width:10px; height:10px;
+      border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, var(--support), var(--primary));
+      box-shadow: 0 0 0 6px var(--ink);
+    }
+
+    .controls{ display:flex; align-items:center; gap:10px; }
+
+    .pill{
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(17,17,17,.12);
+      background: var(--support);
+      color: rgba(17,17,17,.78);
+      user-select: none;
+    }
+
+    .btn{
+      appearance:none;
+      border: 1px solid var(--line);
+      background: var(--support);
+      color: rgba(17,17,17,.92);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 650;
+      letter-spacing: .2px;
+      box-shadow: 0 6px 18px rgba(17,17,17,.10);
+      cursor: pointer;
+      transition: transform .15s ease, background .5s ease, border-color .5s ease;
+      display:flex; align-items:center; gap:8px;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: var(--bg);
+      border-color: var(--line);
+    }
+    .btn:active{ transform: translateY(0px); }
+    .btn:focus-visible{
+      outline:none;
+      box-shadow: 0 0 0 4px var(--bg), 0 6px 18px rgba(17,17,17,.12);
+    }
+    .btn small{ opacity:.7; font-weight:800; }
+
+    /* Sections */
+    main{ padding: 26px 0 84px; }
+    section{ margin: 22px 0; }
+
+    .card{
+      background: var(--support);
+      border: 1px solid var(--primary);
+      border-radius: var(--radius);
+      box-shadow: var(--primary);
+      overflow: hidden;
+    }
+    .card-inner{
+       padding: clamp(18px, 4vw, 34px); 
+       position: relative; /* ✅ biar pseudo-element nempel */
+    }
+
+    .card-inner::before,
+.card-inner::after{
+  position: absolute;
+  pointer-events: none;
+  color: var(--ink);
+  opacity: .16;
+  font-weight: 900;
+  text-shadow: 0 10px 22px rgba(17,17,17,.12);
+}
+
+.card-inner::before{
+  content: "✦";
+  top: 12px;
+  left: 14px;
+  font-size: 22px;
+  transform: rotate(-12deg);
+}
+
+.card-inner::after{
+  content: "✧";
+  bottom: 12px;
+  right: 14px;
+  font-size: 22px;
+  transform: rotate(10deg);
+}
+
+    /* Hero */
+    .hero{
+      position: relative;
+      padding: clamp(34px, 7vw, 72px) 0 18px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: clamp(16px, 4vw, 34px);
+      align-items: center;
+    }
+    @media (max-width: 860px){
+      .hero-grid{ grid-template-columns: 1fr; }
+    }
+    .hero h1{
+      font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+      font-size: var(--h1);
+      line-height: 1.05;
+      margin: 0 0 12px;
+      letter-spacing: .2px;
+    }
+    .hero p{
+      font-size: var(--body);
+      margin: 0 0 18px;
+      color: rgba(17,17,17,.84);
+      max-width: 55ch;
+    }
+    .hero .hint{
+      display:flex; gap:10px; flex-wrap: wrap;
+      align-items:center;
+      color: rgba(17,17,17,.74);
+      font-size: 14px;
+    }
+    .hero .hint span{
+      background: var(--support);
+      border: 1px solid rgba(91,45,139,.24);
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+
+    /* Envelope */
+    .envelope{
+      position: relative;
+      z-index: 1;
+        isolation: isolate;
+      border-radius: var(--radius);
+      background:
+        radial-gradient(700px 380px at 30% 30%, var(--primary), transparent 58%),
+        var(--bg);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      padding: 18px;
+      overflow: hidden;
+    }
+    .envelope::after{
+      content:"";
+      position:absolute;
+      inset:-60px -40px auto auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, var(--accent), var(--ink));
+  opacity: .9;
+  transform: rotate(12deg);
+  pointer-events:none;
+
+  z-index: 0;
+    }
+
+    .envelope > *{
+  position: relative;
+  z-index: 1;
+}
+
+    .envelope .paper{
+      background: var(--card-bg);
+      position: relative;
+      z-index: 2;
+      border: 1px solid rgba(17,17,17,.10);
+      border-radius: calc(var(--radius) - 6px);
+      padding: 18px;
+    }
+    .envelope .paper h2{
+      font-size: var(--h2);
+      margin: 0 0 10px;
+      font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+      letter-spacing: .2px;
+    }
+    .envelope .paper p{ margin: 0 0 12px; color: rgba(17,17,17,.78); }
+
+    .primary{
+      background: linear-gradient(180deg, var(--ink), var(--bg));
+      border-color: var(--ink);
+      color: var(--line); /* still from your palette */
+    }
+    .primary:hover{
+      background: linear-gradient(180deg, var(--bg), var(--ink));
+    }
+
+    /* Letter blocks */
+    .stack{ display:grid; gap: 14px; }
+    .letter-block{
+      border: 1px solid var(--ink);
+      background: var(--card-bg);
+      border-radius: var(--radius-sm);
+      padding: 18px 18px;
+      box-shadow: 0 10px 28px rgba(17,17,17,.08);
+    }
+    .letter-block h3{
+      margin: 0 0 8px;
+      font-size: 15px;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .letter-block h3::before{
+  content: "✦ ";
+  opacity: .6;
+}
+    .letter-block p{
+      margin: 0;
+      color: rgba(17,17,17,.88);
+      font-size: var(--body);
+      max-width: 70ch;
+    }
+
+    /* Playful interaction */
+    .wink{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px dashed var(--ink);
+      background: var(--support);
+      cursor: pointer;
+      user-select: none;
+      font-weight: 700;
+      color: rgba(17,17,17,.90);
+      transition: transform .15s ease, background .5s ease;
+      margin-top: 12px;
+    }
+    .wink:hover{ transform: translateY(-1px); background: var(--bg); }
+    .wink:active{ transform: translateY(0px); }
+    .wink .badge{
+      width: 9px; height: 9px; border-radius: 99px;
+      background: radial-gradient(circle at 30% 30%, var(--support), var(--primary));
+      box-shadow: 0 0 0 5px var(--ink);
+    }
+
+    /* Accent utility (optional) */
+    .accent{
+      color: var(--accent);
+      font-weight: 750;
+    }
+
+    /* Gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+    }
+    .ph{
+  grid-column: span 4;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  box-shadow: 0 10px 28px rgba(17,17,17,.18);
+  position: relative;
+  cursor: pointer;
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
+   }
+
+  .ph:hover{
+  transform: translateY(-6px) scale(1.04);
+  box-shadow: 0 24px 60px rgba(17,17,17,.30);
+  z-index: 5; /* 🔑 naik di atas kartu lain */
+    }
+
+
+    .ph img{
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display:block;
+  filter: saturate(.92) contrast(.98);
+  transform: scale(1.02);
+
+  transition: transform .35s ease;
+    }
+
+.ph:hover img{
+  transform: scale(1.08);
+    }
+
+    .ph .cap{
+      padding: 10px 12px;
+      font-size: 14px;
+      color: rgba(17,17,17,.78);
+      background: var(--card-bg);
+      border-top: 1px solid rgba(17,17,17,.08);
+    }
+    .ph::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(
+    to top,
+    rgba(17,17,17,.22),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity .25s ease;
+  pointer-events:none;
+    }
+
+.ph:hover::after{
+  opacity: .6;
+    }
+
+
+    @media (max-width: 860px){
+      .ph{ grid-column: span 6; }
+      .ph img{ height: 200px; }
+    }
+    @media (max-width: 520px){
+      .ph{ grid-column: span 12; }
+      .ph img{ height: 220px; }
+      
+    }
+    @media (prefers-reduced-motion: reduce){
+  .ph,
+  .ph img{
+    transition: none;
+    transform: none !important;
+  }
+}
+
+    /* Modal */
+    .modal{
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(17,17,17,.55);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+    }
+    .modal[aria-hidden="false"]{ display:flex; }
+    .modal-card{
+      width: min(980px, 100%);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--ink);
+      box-shadow: 0 24px 80px rgba(17,17,17,.30);
+      background: var(--card-bg);
+      position: relative;
+    }
+    .modal-img{
+      width: 100%;
+      height: min(70vh, 520px);
+      object-fit: contain;
+      background: var(--bg);
+      display:block;
+    }
+    .modal-footer{
+      padding: 12px 14px;
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      gap: 12px;
+      border-top: 1px solid rgba(17,17,17,.10);
+      color: rgba(17,17,17,.80);
+    }
+    .x{
+      border: 1px solid var(--bg);
+      background: var(--accent);
+      color: rgba(17,17,17,.92);
+      border-radius: 999px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+    .x:hover{
+      background: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* Reveal animation */
+    .reveal{
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    .reveal.on{
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Closing */
+    .closing{
+      text-align: center;
+      padding: 28px 0 10px;
+      color: rgba(17,17,17,.78);
+    }
+    .closing h2{
+      margin: 0 0 10px;
+      font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+      font-size: clamp(24px, 3vw, 34px);
+      letter-spacing: .2px;
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .reveal{ transition: none; transform: none; }
+      .btn{ transition: none; }
+      .wink{ transition: none; }
+      .ph::after{ transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand" aria-label="Header">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Surat Tahun Baru</span>
+      </div>
+
+      <div class="controls">
+        <span class="pill" id="nowYear" aria-label="Tahun"></span>
+
+        <button class="btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Putar musik">
+          <span aria-hidden="true">♪</span>
+          <span id="musicLabel">Musik: Off</span>
+        </button>
+
+        <button class="btn" id="scrollBtn" type="button" aria-label="Lanjut ke isi surat">
+          <span aria-hidden="true">↓</span>
+          <span>Ke surat</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <h1>For you Citraa✨</h1>
+            <p>
+            this is a letter for u, sebuah ucapan terima kasih dan kata kata untuk kalian yang ga pernah tersampaikan sekarang akan aku tuang semua ke sini. oh and here's a short description about you
+            </p>
+            <p>👇👇👇</p>
+            <div class="hint">
+              <span>Mature</span><span>Good vibes</span><span>Joyful spark</span><span>Mindful heart</span><span>Bright mannaers</span>
+            </div>
+          </div>
+
+          <div class="envelope card" aria-label="Amplop surat">
+            <div class="card-inner paper">
+              <h2>📩 Open the Letter</h2>
+              <p>
+                jangan lupa nyalain musiknya di atas ya, gw dah effort loh cariin musiknya buat lu pada semoga cocok sama kalian lagunya hehe,
+                kalau udah, pencet di bawah and enjoyy,feel the atmosphere ^_^
+              </p>
+              <button class="btn primary" id="openBtn" type="button">
+                <span aria-hidden="true">✦</span>
+                <span>open me!</span>
+              </button>
+              <p style="margin:12px 0 0; font-size:13px; color: rgba(17,17,17,.65);">
+                Tip: ada beberapa tombol interaksi di bawah, pencet ya :D
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="letterCard" aria-label="Isi surat" style="display:none;">
+        <div class="card-inner">
+          <div class="stack">
+            <div class="letter-block reveal">
+              <h3>01 — opening</h3>
+              <p>
+               first of all, terimakasih kepada Tuhan yang maha esa karena mempertemukan kita dan masih diberi kesehatan sampai sekarang, and second of all... Happy late NEW YEARRR!!!!!! hehe gw tau ini udah telat bet dan juga gw tau ini udah kek makalah atau laporan ini openingnya, tapi emnang udah seharusnya ygy, kita harus selalu bersyukur.</p>
+               <p>Oke sebelum itu mari berdoa semogaa di tahun ini kita di beri kesempatan untuk mewujudkan mimpi mimpi kita, diberi kesehatan, menjadi lebih baik dan dimudahkan segala urusan kitaa aamiin ya rabbal aalamiin.</p>
+                <p>WOW, another year, again, with you, kita rayain ga sih, party anjay di robelok wakkawk... Oh i really hope we can meet irl, imagine, all of us irl, in the same room, bakalan seseru apa ya, tapi ya buat sekarang mustahil lah ya, atleast for now. maybe... in the future? ya mungkin, kita gatau sejauh mana kita harus ke masa depan buat akhirnya ketemu secara reall, but... let's just hope, it's not that far😄😄
+                  selamat membaca ya betewe citt, sorry kalau isinya polos, ga rame, flat, boring hehe, i tried my best, sorry juga kalau kata katanya alay, lebay ama banyak typo. gw lagi emosional ini anjay pas nulis jadi maklum lah ya.
+              </p>
+            </div>
+
+            <div class="letter-block reveal">
+              <h3>02 — thanks to you <b><i>CITRAA</i></b>!!</h3>
+              <p>terimakasih telah lahir ke dunia ini cit, lu tuh bener bener teman yg seruuu,
+                 selalu mau main game bareng, kek epep, roblox, minecraft, HOK, ML, yang dimana sebelumnya lu juga ga pernah main game game itu, tapi pas gw ajak lu selalu berusaha buat luangin waktu buat nyoba main, 
+                 thank you juga sudah mau ngajak gw ngobrol pas waktu awal awal gw join Grup lookism, padahal dulu gw pemalu bener dah, tapi karena gw punya teman teman keren kek lu cit, sekarang gw berubah banyak, thank you very very muchh citra</p>
+              <P>
+               i'm so grateful to have friends such as like u.
+               </P>
+              <p>
+                untuk menutup bagian ini, i just wanted to say, thanks for still being here and reading all of this, <b><i>Citra</i></b>
+              </p>
+            </div>
+
+            <div class="letter-block reveal">
+              <h3>03 — in our silents day</h3>
+              <p>
+               dalam 365 hari di tahun 2025, eh... bener ga ya 365, apa 366? ya itulah pokoknya, dalam setahun pasti bakal selalu ada hari hari sunyi dimana kita ga komunikasi sama sekali,
+               ga main atau apapun. Hanya kita dan kehidupan kita masing masing, dihari yang sunyi itu kadang gw selalu kepikiran tentang bagiamana hidup mempertemukan kita semua dengan cara yang paling sepele tapi selalu berdampak ke hidup kita..</p>
+              <p>
+                gw cuman berharap di hari-hari yang kita lewatin tanpa komunikasi lu baik baik aja ya cit, ngga macam macam sama diri sendiri kaya ngelukain diri sendiri.
+                Kita semua sekarang udah mulai punya kesibukan masing masing, udah gapernah main sesering dulu, tapi walau gitu jangan nutup diri ya citra, kalau ada apa apa cerita, bukan ke gw juga gapapa, i don't wanted to see any of my friends is hurting in silents :'
+                mungkin ini udah sering kali kamu dengar cit tapi gw bilang lagi karena masih banyak orang yang peduli ke lu cit believe it or not, don't give up ya citra, lu udah sampai sejauh ini jangan sampai berhenti di tengah jalan, kita masih di masa muda, masih banyak hari hari yang menunggu buat di labelkan sebagai "best days of my life" masih banyak tempat yang harus dikunjungi, masih banyak orang yang harus di temui, masih banyak lagu yang perlu di dengar, film yang ditonton, dan lain lain.
+              </p>
+               <p> OKE CUKUP SAMPAI SINI AJA KEKNYA BAGIAN INI YA, LANJUT. masih baca sampai sini kan? kalau masih coba gaya lilin hehe, ga lucu. Oh btw di bawah ini ada tombol, janlup tap ya, ada beberapa kalimat random buat lu :></p>
+              </p>
+              <div class="wink" id="winkBtn" role="button" tabindex="0" aria-label="Interaksi kecil">
+                <span class="badge" aria-hidden="true"></span>
+                <span id="winkText">Psst… tap aku</span>
+              </div>
+            </div>
+
+            <div class="letter-block reveal">
+              <h3>04 — playful break</h3>
+              <p id="playfulLine">
+               kalau hidup ini terulang dari awal lagi, dengan senang hati gw lewatin jalan berduri itu lagi demi ketemu kalian semua lagi.
+              </p>
+              <button class="btn" id="shuffleBtn" type="button" aria-label="Ganti kalimat playful">
+                <span aria-hidden="true">↻</span>
+                <span>Ganti kalimat</span>
+                <small>(random, ada 5)</small>
+              </button>
+            </div>
+
+            <div class="letter-block reveal">
+              <h3>05 — you!</h3>
+              <p>
+               <i><b>Citra</b></i> such a meaningful name you got there cit, for what i've known (searching a little bit in internet hehe), Citra itu diambil dari bahasa sansekerta yang artinya, kesan atau image, tapi ada satu lagi, terpancar atau terlihat oleh orang lain. Sama seperti nama lu cit, lu tuh kesanny positif ke orang lain, eh, hmm mungkin ya... hehe canda, diluar dari sikap lu yang kadang ngeflirt gajelas yang dimana ngebuat gw sedikit merinding, lu orang yang sangat positif cit, baik, pokoknya lu tuh good vibes lah.</p>
+               <p>apa ya yg gw tau tentang lu, hmm, keknya gw ga tau banyak deh tentang lu cit, antara gatau, lupa, atau saking banyaknya hal yg gw tau, gw bingung, hmm...</p>
+               <p>dibagian ini memang gw agak kebingungan sih buat ngisi surat surat buat yg lain, gw tuh ga terlalu... apa ya, ga pandai buat deskripsiin orang, nahh iya gitu.
+                hmm, keknya udah ya, itu aja buat bagian ini, sorry ya kalau misal bagian ini pendek hehe.
+              </p>
+
+              <div style="text-align:center; margin: 0 auto 14px; max-width: 70ch; font-size: x-small;">
+  <p><i>Here are some moments frozen in time, captured in a picture.</i></p>
+</div>
+
+
+              <div class="gallery" style="margin-top:14px;">
+                <figure class="ph reveal" data-caption="small moment, worth keeping.">
+                  <img src="assets/Little moment.jpeg" alt="Foto kenangan 1" />
+                  <figcaption class="cap">Foto 1 — momen kecil</figcaption>
+                </figure>
+
+                <figure class="ph reveal" data-caption="A genuine smile from you.">
+                  <img src="assets/Citra.jpeg" alt="Foto kenangan 2" />
+                  <figcaption class="cap">Foto 2 — a smile</figcaption>
+                </figure>
+
+                <figure class="ph reveal" data-caption="an ordinary day that turned into a memory, waktu kita lagi vc gini, gw ganyangka hari hari seperti ini bakal habis masanya sekarang. Dulu gw selalu mikir kalau masa masa ini bisa bertahan lebih lama...">
+                  <img src="assets/an ordinary day.jpeg" alt="Foto kenangan 3" />
+                  <figcaption class="cap">Foto 3 — an ordinary day</figcaption>
+                </figure>
+              </div>
+
+              <p style="margin-top:14px; color: rgba(17,17,17,.72);">
+                (Kamu bisa klik foto untuk lihat lebih besar.)  
+              </p>
+            </div>
+
+            <div class="letter-block reveal" style="margin-bottom: 14px;">
+  <h3>06 — our little chaotic group</h3>
+  <p>
+    dibagian ini gw khususkan buat kalian semua, Koi, Vai, Citra, Mamay, Predo, Angpa, Pasa, Alea, Putra, Raka, dan beberapa yang sekarang mungkin udah jarang banget komunikasi, Ceri, Miwa, Fai, Livia.</p>
+  </p>
+  <p>
+   I wanted to thanks to all of you, a big big thanks. Gw kenal kalian tuh pas gw kelas 10, mungkin semester dua kelas 10, atau ngga akhir semester satu,
+   gw ketemu link grup wa waktu itu di tiktok tentang lookism, kebetulan gw lagi bacak lookism juga jadi gw join, disitu gw ketemu kalian, 
+   orang orang yang gapernah gw sangka bakal bisa ngubah hidup gw sampai seperti ini wkwk Dulu pas dari awal smp sampai kelas 10 itu,
+   gw bener bener ansos banget kalau kalian tau, waktu itu temen temen gw mentok mentok paling cuman teman kelas gw, sama teman sd-smp yang kebetulan juga satu smk, itupun di kelas gw pendiem banget,
+   terus gw ketemu kalian, dan entah kenapa tiba tiba gw keseret ke sirkel ini awkkwk, gara gara pengen mabar specimen zero waktu itu kalau ga salah,
+   seiring waktu berjalan, gw yang awalnya ga pd, ga mau open mic, pas voice call agak pendiem, dan pas ngomong kek gagap wkwk.
+   Sekarang gw benar benar ngerasa berubah banget, dulu pas sd-smp gw tuh apa ya, cuman numpang lewat aja dihidup orang orang, meereka kenal gw ya cuman sekedar kenal,
+   tapi sekarang teman teman gw di kelas, mereka benar benar nganggap gw ada, bukan cuman sebagai extra. kalian mungkin ga tau tapi sekarang gw jadi ketua kelas wkwk, ini hal besar bagi gw, benar benar besar, diri gw yang dulu pas sd sampai smp ga bakal expect tentang perubahan gw ini
+   guru guru sekarang ngandelin gw, temen temen gw pun juga. i've seen by everyone now thanks to you... kalian jadi salah satu alasan gw bisa berubah jadi seperti ini,
+   bukan cuman itu, bahkan sekarang gw udah bisa ngobrol sama orang asing yang ketemu di jalan, mas-mas tukang bakso, kang parkrir dll wkwk, gw juga udah ga takut mulai obrolan duluan, 
+   once agaian, thank you very very much.
+  </p>
+
+  <p>
+    hehe btw sorry ya kalau gw agak lebay... oke lanjut ke bagian akhir dari surat ini.
+  </p>
+</div>
+
+
+            <div class="letter-block reveal">
+              <h3>07 — penutup</h3>
+              <p>
+                sekarang kita dibagian akhir nih, wow, while i wrote this, i kindq feel emotional haha. ga kerasa udah bagian akhir dari surat ini, kalau lu baca semua sampai sini Cit, i appreciate it, thankss.
+                akhir-akhir ini kita udah jarang main bareng sama vc, jangankan main bareng ataupun vc, chat-an pun sekarang udah jarang kita, kalau ada apa apa baru kita chat, ngga kaya dulu, tiap hari chat ngomongin game atau hal gajelas, bahkan kalau diingat-ingat terakhir kali kita semua orang online di grup, terus terakhir kali kita full member di grup, itu udah lumayan lama ga sih,
+                yah mau bagaiamana lagi, pada akhirnya, cepat atau lambat kita juga bakal jarang komunikasi karena kesibukan kita masing masing. Gw juga sekarang ini lagi mempersiapkan diri buat ujian-ujian yang menanti, lagi persiapan kuliah, lagi mengusahakan juga buat membanggakan ortu hehe,
+                jadi mungkin... habis surat ini kita bakal jarangggg banget bisa ngobrol lagi, soalnya ya karena itu, tapi kalau ada waktu senggang pasti gw bakal luangin waktu buat main ama kalian, itupun kalau kalian juga ga sibuk.
+
+                terakhir, semoga tahun ini baik ke kita semua ya, semakin baik dari tahun kemarin kemarin, aamiin, ingat ya cit, kalau ada apa apa lu bisa minta tolong ke gw, gw bakal bantu selagi bisa, gw mau balas kebaikan kalian, karena kalian gw bisa jadi seperti sekarang,
+                 
+                jadi yah, itu semua surat dari gw buat lu cit, satu kata terakhir, semoga kita tetap bisa jadi teman sampai akhirnya bisa meet irl dan ga asing, peace out✌️✌️.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing reveal" aria-label="Penutup">
+        <h2>Selamat tahun baru 🎆🎇🎉</h2>
+        <div>— from someone you call dapol/dapa</div>
+      </section>
+    </div>
+  </main>
+
+  <audio id="bgm" preload="metadata">
+    <source src="assets/us..mp3" type="audio/mpeg" />
+    <source src="assets/Gracie Abrams - Feels Like (Official Music Video).mp3" type="audio/mpeg" />
+    <source src="assets/Gracie Abrams - Normal Thing (Official Lyric Video).mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-label="Preview foto">
+    <div class="modal-card">
+      <img class="modal-img" id="modalImg" alt="" />
+      <div class="modal-footer">
+        <div id="modalCap"> </div>
+        <button class="x" id="closeModal" type="button" aria-label="Tutup">Tutup ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (q, el=document) => el.querySelector(q);
+    const $$ = (q, el=document) => [...el.querySelectorAll(q)];
+
+    const year = new Date().getFullYear();
+    $("#nowYear").textContent = `Tahun ${year}`;
+
+    const openBtn = $("#openBtn");
+    const letterCard = $("#letterCard");
+    const scrollBtn = $("#scrollBtn");
+    const musicBtn = $("#musicBtn");
+    const musicLabel = $("#musicLabel");
+    const bgm = $("#bgm");
+
+    const winkBtn = $("#winkBtn");
+    const winkText = $("#winkText");
+    const shuffleBtn = $("#shuffleBtn");
+    const playfulLine = $("#playfulLine");
+
+    const modal = $("#modal");
+    const modalImg = $("#modalImg");
+    const modalCap = $("#modalCap");
+    const closeModal = $("#closeModal");
+
+    let isOpen = false;
+    let musicOn = false;
+
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries){
+        if (e.isIntersecting){
+          e.target.classList.add("on");
+          io.unobserve(e.target);
+        }
+      }
+    }, { threshold: 0.16 });
+
+    function observeReveals(){
+      $$(".reveal").forEach(el => io.observe(el));
+    }
+    observeReveals();
+
+    openBtn.addEventListener("click", () => {
+      if (isOpen) return;
+      isOpen = true;
+      letterCard.style.display = "block";
+      letterCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      observeReveals();
+    });
+
+    scrollBtn.addEventListener("click", () => {
+      const target = isOpen ? letterCard : $(".hero");
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+const playlist = [
+  "assets/us..mp3",
+  "assets/Gracie Abrams - Feels Like (Official Music Video).mp3",
+  "assets/Gracie Abrams - Normal Thing (Official Lyric Video).mp3"
+    ];
+
+let trackIndex = 0;
+
+function playTrack(index){
+  bgm.src = playlist[index];
+  bgm.volume = 0.0;
+  bgm.play();
+    }
+
+    bgm.addEventListener("ended", () => {
+  trackIndex = (trackIndex + 1) % playlist.length;
+  playTrack(trackIndex);
+    });
+
+    async function toggleMusic(force){
+      const next = (typeof force === "boolean") ? force : !musicOn;
+      musicOn = next;
+
+      musicBtn.setAttribute("aria-pressed", String(musicOn));
+      musicLabel.textContent = `Musik: ${musicOn ? "On" : "Off"}`;
+
+      try{
+        if (musicOn){
+          bgm.volume = 0.0;
+          playTrack(trackIndex);
+          let v = 0;
+          const fade = setInterval(() => {
+            v += 0.03;
+            bgm.volume = Math.min(0.35, v);
+            if (bgm.volume >= 0.35) clearInterval(fade);
+          }, 60);
+        } else {
+          let v = bgm.volume;
+          const fade = setInterval(() => {
+            v -= 0.04;
+            bgm.volume = Math.max(0, v);
+            if (bgm.volume <= 0){
+              clearInterval(fade);
+              bgm.pause();
+              bgm.currentTime = 0;
+            }
+          }, 50);
+        }
+      } catch (err){
+        console.warn("Music playback blocked by browser policy:", err);
+        musicOn = false;
+        musicBtn.setAttribute("aria-pressed", "false");
+        musicLabel.textContent = "Musik: Off";
+      }
+    }
+
+    musicBtn.addEventListener("click", () => toggleMusic());
+
+    const winkStates = [
+      "you matter, just saying :)",
+      "fist bump👊",
+      "Breaking news: lu keren.",
+      "Lu udah sejauh ini, jangan ngadi-ngadi nyerah ya.",
+      "thank you for existing"
+    ];
+    let winkIdx = 0;
+
+    function doWink(){
+      winkIdx = (winkIdx + 1) % winkStates.length;
+      winkText.textContent = winkStates[winkIdx];
+    }
+    winkBtn.addEventListener("click", doWink);
+    winkBtn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); doWink(); }
+    });
+
+    const playfulPool = [
+      "No pressure, just sending good vibes",
+      "Random reminder, janlup makan ama minum ya boss",
+      "you know... there's nothing such as coincidences in this world, we met because we were meant to be.",
+      "Bikin satu keputusan kecil yang bikin hidup lu better hari ini.",
+      "take it slow, u're doing great",
+      "janlup senyum",
+    ];
+    shuffleBtn.addEventListener("click", () => {
+      const current = playfulLine.textContent.trim();
+      let next = current;
+      while (next === current) next = playfulPool[Math.floor(Math.random() * playfulPool.length)];
+      playfulLine.textContent = next;
+    });
+
+    $$(".ph").forEach(fig => {
+      fig.addEventListener("click", () => {
+        const img = $("img", fig);
+        const cap = fig.getAttribute("data-caption") || $("figcaption", fig)?.textContent || "";
+        modalImg.src = img.src;
+        modalImg.alt = img.alt || "Foto";
+        modalCap.textContent = cap;
+        modal.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    function close(){
+      modal.setAttribute("aria-hidden", "true");
+      modalImg.src = "";
+      modalImg.alt = "";
+    }
+    closeModal.addEventListener("click", close);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.getAttribute("aria-hidden") === "false") close();
+    });
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      const original = Element.prototype.scrollIntoView;
+      Element.prototype.scrollIntoView = function(opts){
+        if (opts && typeof opts === "object") opts.behavior = "auto";
+        return original.call(this, opts);
+      }
+    }
+  </script>
+</body>
+</html>
